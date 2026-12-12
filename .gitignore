@@ -1,0 +1,10 @@
+__pycache__/
+.DS_Store
+*.pyc
+.gnupg/
+private-keys-v1.d/
+openpgp-revocs.d/
+*.key
+*.kbx
+*.rev
+build/
