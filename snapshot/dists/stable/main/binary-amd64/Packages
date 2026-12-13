@@ -1,0 +1,17 @@
+Package: raquet
+Version: 0.2.0-1
+Architecture: amd64
+Maintainer: Bratish Goswami <bratishgoswami@gmail.com>
+Section: net
+Priority: optional
+Depends: ca-certificates
+Installed-Size: 19443
+Homepage: https://raquet.in
+Description: interactive terminal HTTP client
+ Edit requests, inspect responses, and reuse collections from a terminal.
+ Supports a documented subset of Postman, Insomnia, Bruno, Yaak and
+ OpenAPI imports. Requires an interactive terminal; no headless runner.
+Filename: pool/main/r/raquet/raquet_0.2.0-1_amd64.deb
+Size: 5265480
+SHA256: 76fad492e5e4632163e8f937a2ac8815d9789b1d47284dab2b6d960546c0768e
+

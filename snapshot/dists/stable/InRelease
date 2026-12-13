@@ -1,0 +1,28 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Origin: Raquet
+Label: Raquet
+Suite: stable
+Codename: stable
+Architectures: amd64
+Components: main
+Date: Sun, 13 Dec 2026 06:20:17 GMT
+Valid-Until: Tue, 12 Jan 2027 06:20:17 GMT
+SHA256:
+ e78d3862f886649735f215d03f9ae59c57272a4af74f71a348cdf9d3f50b6715 617 main/binary-amd64/Packages
+ 00aaf6f0f2424926bf2670a587bfa30a52d3a54f29d470426cd5528e2c4ca181 434 main/binary-amd64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQHPBAEBCAA5FiEENQmQRcJGkMfgc+CWxPNxHNkdllsFAmseOcYbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMCwzAAoJEMTzcRzZHZZbN8AMAIdPPLkjkNLRwFH9reja
+ROrOXyVUu1QQPhaBS+b85awS7phwbwlQJGQ5RymfyuBm7F/DiaMn/V6BSXoqNU3N
+/B2n8mtnhtVoTpmYgdBLHMG526W620G+OiFzT0vrttv+8vUQQpCMpLZ2aDbswSGA
+uLn0p0AtTfV7INarc7NuRKFr1ZYX0VXY01nse6YqUpZJo3DetPNqHEWLusl0N2Xw
+i/PT/LVVD8fTAFtXvw8BwWZdzhAJmzd7iNaru1bRf+4pNLTKDXzRPfrx7ffNyr8a
+Myoe6ZVVNWZHyYR4ic9gGiFaQh52nTRekWE8DS8hNaFitjO/vtfdidJ4yif1pFUV
+x1TZ6D850e7ZoqwJM3HTKeXTZym+EuAgrThd1dPua5XXqWq2aTPpzwESW8DHTy7+
+lw6jdcCk4cp3+h+/dUnaIuZtyAfRAAA5PE3bmjo9ECHMXMW3yht32vzVqN0qVoh2
+rcx8G3zKT+Gnjuk7SzxVSt96oUSasR5B/g68UKvZBZJrhA==
+=44P/
+-----END PGP SIGNATURE-----
