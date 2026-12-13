@@ -1,6 +1,32 @@
 # Raquet APT repository
 
-Packaging tools for [Raquet](https://github.com/bratish/raquet) on amd64 Debian and Ubuntu. **The public feed is not live yet.** A GitHub Pages setting or a green rehearsal does not make it safe to add an APT source. Wait for a production fingerprint and tested installation instructions.
+The signed package repository for [Raquet](https://github.com/bratish/raquet) on amd64 Debian and Ubuntu. This is a project-maintained repository, not part of Debian or Ubuntu's archives.
+
+## Install
+
+Tested on Debian 12 and Ubuntu 22.04. Set up the source once. You'll need `curl`, `gpg` and `ca-certificates`. Check the signing fingerprint against the [Raquet release notes](https://github.com/bratish/raquet/releases/tag/v0.2.0): `3509 9045 C246 90C7 E073 E096 C4F3 711C D91D 965B`.
+
+```sh
+(
+  set -eu
+  test "$(dpkg --print-architecture)" = amd64
+  work=$(mktemp -d)
+  cd "$work"
+  url=https://bratish.github.io/raquet-apt
+  curl -fsSL "$url/raquet-archive-keyring.gpg" -o raquet.gpg
+  keys=$(gpg --homedir "$work" --batch --with-colons --show-keys raquet.gpg)
+  actual=$(printf '%s\n' "$keys" | awk -F: '$1=="pub"{p=1; next} p && $1=="fpr"{print $10; p=0}')
+  test "$actual" = 35099045C24690C7E073E096C4F3711CD91D965B
+  sudo install -d -m 0755 /etc/apt/keyrings
+  sudo install -m 0644 raquet.gpg /etc/apt/keyrings/raquet.gpg
+  echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/raquet.gpg] $url stable main" |
+    sudo tee /etc/apt/sources.list.d/raquet.list >/dev/null
+  sudo apt-get -o APT::Update::Error-Mode=any update
+  sudo apt install raquet
+)
+```
+
+Run `raquet --version` to check the install, then `raquet` to open the terminal UI. Future releases arrive through normal APT updates. To uninstall, use `sudo apt remove raquet`; saved collections stay in your user directory.
 
 ## Rehearse
 
