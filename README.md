@@ -4,7 +4,36 @@ The signed package repository for [Raquet](https://github.com/bratish/raquet) on
 
 ## Install
 
-Tested on Debian 12 and Ubuntu 22.04. Set up the source once. You'll need `curl`, `gpg` and `ca-certificates`. Check the signing fingerprint against the [Raquet release notes](https://github.com/bratish/raquet/releases/tag/v0.2.0): `3509 9045 C246 90C7 E073 E096 C4F3 711C D91D 965B`.
+On Debian or Ubuntu **amd64**, download the package and install the local file. You don't need to add this repository:
+
+```sh
+curl -fLO https://bratish.github.io/raquet-apt/pool/main/r/raquet/raquet_0.2.0-1_amd64.deb
+sudo apt install ./raquet_0.2.0-1_amd64.deb
+```
+
+Run `raquet --version` to check the install, then `raquet` to open it. Installing the file doesn't add an APT source. For the next release, download the new file or [set up APT updates](#apt-updates).
+
+<details>
+<summary>Check the downloaded file before installing</summary>
+
+From the download directory, run:
+
+```sh
+echo '76fad492e5e4632163e8f937a2ac8815d9789b1d47284dab2b6d960546c0768e  raquet_0.2.0-1_amd64.deb' | sha256sum -c -
+```
+
+The expected result is `raquet_0.2.0-1_amd64.deb: OK`.
+
+</details>
+
+## APT updates
+
+Add the signed repository once if you want to install Raquet by name and get new versions through your normal APT updates. Tested on Debian 12 and Ubuntu 22.04 (amd64).
+
+<details>
+<summary>Set up the signed APT source</summary>
+
+You'll need `curl`, `gpg` and `ca-certificates`. Check the signing fingerprint against the [Raquet release notes](https://github.com/bratish/raquet/releases/tag/v0.2.0): `3509 9045 C246 90C7 E073 E096 C4F3 711C D91D 965B`.
 
 ```sh
 (
@@ -26,7 +55,9 @@ Tested on Debian 12 and Ubuntu 22.04. Set up the source once. You'll need `curl`
 )
 ```
 
-Run `raquet --version` to check the install, then `raquet` to open the terminal UI. Future releases arrive through normal APT updates. To uninstall, use `sudo apt remove raquet`; saved collections stay in your user directory.
+</details>
+
+To uninstall either way, use `sudo apt remove raquet`. Your saved collections stay in your user directory.
 
 ## Rehearse
 
